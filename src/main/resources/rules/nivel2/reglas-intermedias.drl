@@ -1,0 +1,86 @@
+// ============================================================
+// NIVEL 2 - INTERMEDIO
+// Control de flujo: salience, agenda-group, no-loop.
+// Estas reglas COMPLEMENTAN la tabla de decisión Excel
+// (dtables/tarifas-polizas.xlsx) que calcula la prima base.
+// ============================================================
+package rules.nivel2
+
+import com.demo.drools.model.Cliente
+import com.demo.drools.model.SolicitudPoliza
+import com.demo.drools.model.Cotizacion
+
+global java.util.List log
+
+// ------------------------------------------------------------
+// FASE 1: VALIDACIÓN (se ejecuta primero via agenda-group)
+// ------------------------------------------------------------
+rule "V00 - Crear cotizacion vacia"
+    agenda-group "validacion"
+    salience 200
+when
+    $c : Cliente()
+    not Cotizacion( nombreCliente == $c.nombre )
+then
+    insert(new Cotizacion($c.getNombre(), 0.0));
+    log.add("V00: cotizacion creada para " + $c.getNombre());
+end
+
+rule "V01 - Rechazar menor de edad"
+    agenda-group "validacion"
+    salience 100                       // dentro del grupo, mayor salience = primero
+when
+    $c   : Cliente( edad < 18 )
+    $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada )
+then
+    modify($cot) { rechazar("Menor de edad") }
+    log.add("V01: rechazado " + $c.getNombre());
+end
+
+rule "V02 - Rechazar historial extremo"
+    agenda-group "validacion"
+    salience 90
+when
+    $c   : Cliente( siniestrosUltimos3Anios >= 4 )
+    $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada )
+then
+    modify($cot) { rechazar("4 o mas siniestros en 3 anios") }
+    log.add("V02: rechazado " + $c.getNombre());
+end
+
+// ------------------------------------------------------------
+// FASE 2: AJUSTES sobre la prima base calculada por el Excel
+// ------------------------------------------------------------
+rule "A01 - Recargo por siniestralidad"
+    agenda-group "ajustes"
+    no-loop true                       // el modify no vuelve a disparar ESTA regla
+when
+    $c   : Cliente( siniestrosUltimos3Anios >= 1 && < 4 )
+    $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada, primaBase > 0B )
+then
+    double recargo = $c.getSiniestrosUltimos3Anios() * 1500.0;
+    modify($cot) { agregarRecargo(recargo, $c.getSiniestrosUltimos3Anios() + " siniestro(s)") }
+    log.add("A01: recargo " + recargo + " a " + $c.getNombre());
+end
+
+rule "A02 - Descuento cliente frecuente"
+    agenda-group "ajustes"
+    no-loop true
+when
+    $c   : Cliente( clienteFrecuente == true )
+    $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada, primaBase > 0B )
+then
+    modify($cot) { agregarDescuento(1000.0, "Cliente frecuente") }
+    log.add("A02: descuento a " + $c.getNombre());
+end
+
+rule "A03 - Descuento cobertura amplia pagada de contado"
+    agenda-group "ajustes"
+    no-loop true
+when
+    $s   : SolicitudPoliza( cobertura == "AMPLIA" )
+    $cot : Cotizacion( !rechazada, primaBase > 8000B )
+then
+    modify($cot) { agregarDescuento(500.0, "Promocion cobertura amplia") }
+    log.add("A03: promo amplia aplicada");
+end

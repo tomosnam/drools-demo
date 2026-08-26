@@ -1,0 +1,12 @@
+-------------------------------------------------------------------------------
+Test set: com.demo.drools.Nivel3RecargaExcelTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.295 s <<< FAILURE! -- in com.demo.drools.Nivel3RecargaExcelTest
+com.demo.drools.Nivel3RecargaExcelTest.recargaEnCaliente -- Time elapsed: 0.295 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.rule.AgendaGroup.setFocus()" because the return value of "org.kie.api.runtime.rule.Agenda.getAgendaGroup(String)" is null
+	at com.demo.drools.Nivel3RecargaExcelTest.cotizarConExcel(Nivel3RecargaExcelTest.java:73)
+	at com.demo.drools.Nivel3RecargaExcelTest.recargaEnCaliente(Nivel3RecargaExcelTest.java:41)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+

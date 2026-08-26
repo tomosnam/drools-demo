@@ -1,0 +1,73 @@
+// ============================================================
+// NIVEL 1 - BÁSICO
+// Anatomía de una regla: rule / when / then / end
+// LHS (when)  = condiciones sobre facts en Working Memory
+// RHS (then)  = código Java/MVEL que se ejecuta si hay match
+// ============================================================
+package rules.nivel1
+
+import com.demo.drools.model.Cliente
+import com.demo.drools.model.SolicitudPoliza
+import com.demo.drools.model.Cotizacion
+
+// Variable global: la usamos solo para SACAR información (logs, resultados).
+// Nunca usar globals como condición de reglas.
+global java.util.List log
+
+// ------------------------------------------------------------
+// Regla 1: la más simple posible. Sin condiciones sobre atributos.
+// ------------------------------------------------------------
+rule "R01 - Toda solicitud genera una cotizacion vacia"
+when
+    $c : Cliente()
+    not Cotizacion( nombreCliente == $c.nombre )   // evita duplicados
+then
+    Cotizacion cot = new Cotizacion($c.getNombre(), 0.0);
+    insert(cot);                                   // insert = nuevo fact => re-evalúa reglas
+    log.add("R01 disparada para " + $c.getNombre());
+end
+
+// ------------------------------------------------------------
+// Regla 2: condición simple sobre un atributo.
+// ------------------------------------------------------------
+rule "R02 - Rechazar menores de edad"
+when
+    $c   : Cliente( edad < 18 )
+    $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada )
+then
+    modify($cot) {                                 // modify notifica al motor el cambio
+        rechazar("El solicitante es menor de edad (" + $c.getEdad() + ")")
+    }
+    log.add("R02 disparada para " + $c.getNombre());
+end
+
+// ------------------------------------------------------------
+// Regla 3: combinando condiciones de DOS facts distintos (join).
+// ------------------------------------------------------------
+rule "R03 - Rechazar moto con mas de 2 siniestros"
+when
+    $c   : Cliente( siniestrosUltimos3Anios > 2 )
+    $s   : SolicitudPoliza( tipoVehiculo == "MOTO" )
+    $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada )
+then
+    modify($cot) {
+        rechazar("Moto con historial de " + $c.getSiniestrosUltimos3Anios() + " siniestros")
+    }
+    log.add("R03 disparada para " + $c.getNombre());
+end
+
+// ------------------------------------------------------------
+// Regla 4: operadores útiles del LHS (&&, in, rangos).
+// ------------------------------------------------------------
+rule "R04 - Recargo por conductor joven en vehiculo de alto valor"
+when
+    $c   : Cliente( edad >= 18 && edad <= 25 )
+    $s   : SolicitudPoliza( tipoVehiculo in ("AUTO", "PICKUP"),
+                            valorVehiculo > 500000B )        // B = BigDecimal literal
+    $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada )
+then
+    modify($cot) {
+        agregarRecargo(2500.0, "Conductor joven con vehiculo de alto valor")
+    }
+    log.add("R04 disparada para " + $c.getNombre());
+end

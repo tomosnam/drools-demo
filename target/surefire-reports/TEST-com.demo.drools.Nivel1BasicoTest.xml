@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.demo.drools.Nivel1BasicoTest" time="0.004" tests="5" errors="5" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/osnammanso/Projects/drools-demo/target/test-classes:/Users/osnammanso/Projects/drools-demo/target/classes:/Users/osnammanso/.m2/repository/org/drools/drools-core/8.44.0.Final/drools-core-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/kie/kie-internal/8.44.0.Final/kie-internal-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/kie/kie-util-xml/8.44.0.Final/kie-util-xml-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-wiring-api/8.44.0.Final/drools-wiring-api-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-base/8.44.0.Final/drools-base-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-util/8.44.0.Final/drools-util-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-wiring-static/8.44.0.Final/drools-wiring-static-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-io/8.44.0.Final/drools-io-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.jar:/Users/osnammanso/.m2/repository/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/Users/osnammanso/.m2/repository/org/drools/drools-compiler/8.44.0.Final/drools-compiler-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-drl-parser/8.44.0.Final/drools-drl-parser-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-drl-extensions/8.44.0.Final/drools-drl-extensions-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-drl-ast/8.44.0.Final/drools-drl-ast-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-kiesession/8.44.0.Final/drools-kiesession-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/kie/kie-memory-compiler/8.44.0.Final/kie-memory-compiler-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-ecj/8.44.0.Final/drools-ecj-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar:/Users/osnammanso/.m2/repository/org/kie/kie-util-maven-support/8.44.0.Final/kie-util-maven-support-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/antlr/antlr-runtime/3.5.2/antlr-runtime-3.5.2.jar:/Users/osnammanso/.m2/repository/org/drools/drools-mvel/8.44.0.Final/drools-mvel-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/mvel/mvel2/2.5.0.Final/mvel2-2.5.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-wiring-dynamic/8.44.0.Final/drools-wiring-dynamic-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-decisiontables/8.44.0.Final/drools-decisiontables-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-templates/8.44.0.Final/drools-templates-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/apache/poi/poi-ooxml/5.1.0/poi-ooxml-5.1.0.jar:/Users/osnammanso/.m2/repository/org/apache/poi/poi-ooxml-lite/5.1.0/poi-ooxml-lite-5.1.0.jar:/Users/osnammanso/.m2/repository/org/apache/xmlbeans/xmlbeans/5.0.2/xmlbeans-5.0.2.jar:/Users/osnammanso/.m2/repository/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/Users/osnammanso/.m2/repository/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/Users/osnammanso/.m2/repository/com/github/virtuald/curvesapi/1.06/curvesapi-1.06.jar:/Users/osnammanso/.m2/repository/org/apache/logging/log4j/log4j-api/2.14.1/log4j-api-2.14.1.jar:/Users/osnammanso/.m2/repository/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.jar:/Users/osnammanso/.m2/repository/org/apache/poi/poi/5.1.0/poi-5.1.0.jar:/Users/osnammanso/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/Users/osnammanso/.m2/repository/com/zaxxer/SparseBitSet/1.2/SparseBitSet-1.2.jar:/Users/osnammanso/.m2/repository/org/kie/kie-api/8.44.0.Final/kie-api-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/slf4j/slf4j-simple/2.0.13/slf4j-simple-2.0.13.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/Users/osnammanso/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/osnammanso/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/Users/osnammanso/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/Users/osnammanso/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/Users/osnammanso/Library/Java/JavaVirtualMachines/openjdk-25.0.1/Contents/Home/lib"/>
+    <property name="sun.java.command" value="/Users/osnammanso/Projects/drools-demo/target/surefire/surefirebooter-20260826064746282_3.jar /Users/osnammanso/Projects/drools-demo/target/surefire 2026-08-26T06-47-46_245-jvmRun1 surefire-20260826064746282_1tmp surefire_0-20260826064746282_2tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/osnammanso/Projects/drools-demo/target/test-classes:/Users/osnammanso/Projects/drools-demo/target/classes:/Users/osnammanso/.m2/repository/org/drools/drools-core/8.44.0.Final/drools-core-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/kie/kie-internal/8.44.0.Final/kie-internal-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/kie/kie-util-xml/8.44.0.Final/kie-util-xml-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-wiring-api/8.44.0.Final/drools-wiring-api-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-base/8.44.0.Final/drools-base-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-util/8.44.0.Final/drools-util-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-wiring-static/8.44.0.Final/drools-wiring-static-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-io/8.44.0.Final/drools-io-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.jar:/Users/osnammanso/.m2/repository/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/Users/osnammanso/.m2/repository/org/drools/drools-compiler/8.44.0.Final/drools-compiler-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-drl-parser/8.44.0.Final/drools-drl-parser-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-drl-extensions/8.44.0.Final/drools-drl-extensions-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-drl-ast/8.44.0.Final/drools-drl-ast-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-kiesession/8.44.0.Final/drools-kiesession-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/kie/kie-memory-compiler/8.44.0.Final/kie-memory-compiler-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-ecj/8.44.0.Final/drools-ecj-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar:/Users/osnammanso/.m2/repository/org/kie/kie-util-maven-support/8.44.0.Final/kie-util-maven-support-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/antlr/antlr-runtime/3.5.2/antlr-runtime-3.5.2.jar:/Users/osnammanso/.m2/repository/org/drools/drools-mvel/8.44.0.Final/drools-mvel-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/mvel/mvel2/2.5.0.Final/mvel2-2.5.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-wiring-dynamic/8.44.0.Final/drools-wiring-dynamic-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-decisiontables/8.44.0.Final/drools-decisiontables-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/drools/drools-templates/8.44.0.Final/drools-templates-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/apache/poi/poi-ooxml/5.1.0/poi-ooxml-5.1.0.jar:/Users/osnammanso/.m2/repository/org/apache/poi/poi-ooxml-lite/5.1.0/poi-ooxml-lite-5.1.0.jar:/Users/osnammanso/.m2/repository/org/apache/xmlbeans/xmlbeans/5.0.2/xmlbeans-5.0.2.jar:/Users/osnammanso/.m2/repository/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/Users/osnammanso/.m2/repository/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/Users/osnammanso/.m2/repository/com/github/virtuald/curvesapi/1.06/curvesapi-1.06.jar:/Users/osnammanso/.m2/repository/org/apache/logging/log4j/log4j-api/2.14.1/log4j-api-2.14.1.jar:/Users/osnammanso/.m2/repository/org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.jar:/Users/osnammanso/.m2/repository/org/apache/poi/poi/5.1.0/poi-5.1.0.jar:/Users/osnammanso/.m2/repository/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar:/Users/osnammanso/.m2/repository/com/zaxxer/SparseBitSet/1.2/SparseBitSet-1.2.jar:/Users/osnammanso/.m2/repository/org/kie/kie-api/8.44.0.Final/kie-api-8.44.0.Final.jar:/Users/osnammanso/.m2/repository/org/slf4j/slf4j-simple/2.0.13/slf4j-simple-2.0.13.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter/5.10.2/junit-jupiter-5.10.2.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.2/junit-jupiter-api-5.10.2.jar:/Users/osnammanso/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/osnammanso/.m2/repository/org/junit/platform/junit-platform-commons/1.10.2/junit-platform-commons-1.10.2.jar:/Users/osnammanso/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.10.2/junit-jupiter-params-5.10.2.jar:/Users/osnammanso/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.2/junit-jupiter-engine-5.10.2.jar:/Users/osnammanso/.m2/repository/org/junit/platform/junit-platform-engine/1.10.2/junit-platform-engine-1.10.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/osnammanso"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/Users/osnammanso/Library/Java/JavaVirtualMachines/openjdk-25.0.1/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/osnammanso/Projects/drools-demo"/>
+    <property name="style.color" value="always"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/osnammanso/Projects/drools-demo/target/surefire/surefirebooter-20260826064746282_3.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="25.0.1+8-27"/>
+    <property name="user.name" value="osnammanso"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="26.5"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="maven.ext.class.path" value="/Users/osnammanso/Applications/IntelliJ IDEA.app/Contents/plugins/maven/lib/intellij.maven.rt/maven-event-listener.jar"/>
+    <property name="localRepository" value="/Users/osnammanso/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="/var/folders/7k/sps140zj3jz2ywxq_r90tggh0000gn/T/"/>
+    <property name="idea.version" value="2026.1.3"/>
+    <property name="java.version" value="25.0.1"/>
+    <property name="user.dir" value="/Users/osnammanso/Projects/drools-demo"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/Users/osnammanso/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="25.0.1+8-27"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="maven.repo.local" value="/Users/osnammanso/.m2/repository"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.class.version" value="69.0"/>
+  </properties>
+  <testcase name="recargoJovenVehiculoCaro" classname="com.demo.drools.Nivel1BasicoTest" time="0.001">
+    <error message="Cannot invoke &quot;org.kie.api.runtime.KieSession.setGlobal(String, Object)&quot; because &quot;this.session&quot; is null" type="java.lang.NullPointerException"><![CDATA[java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.setGlobal(String, Object)" because "this.session" is null
+	at com.demo.drools.Nivel1BasicoTest.setUp(Nivel1BasicoTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	Suppressed: java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.dispose()" because "this.session" is null
+		at com.demo.drools.Nivel1BasicoTest.tearDown(Nivel1BasicoTest.java:45)
+		... 3 more
+]]></error>
+  </testcase>
+  <testcase name="clienteGeneraCotizacion" classname="com.demo.drools.Nivel1BasicoTest" time="0.0">
+    <error message="Cannot invoke &quot;org.kie.api.runtime.KieSession.setGlobal(String, Object)&quot; because &quot;this.session&quot; is null" type="java.lang.NullPointerException"><![CDATA[java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.setGlobal(String, Object)" because "this.session" is null
+	at com.demo.drools.Nivel1BasicoTest.setUp(Nivel1BasicoTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	Suppressed: java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.dispose()" because "this.session" is null
+		at com.demo.drools.Nivel1BasicoTest.tearDown(Nivel1BasicoTest.java:45)
+		... 3 more
+]]></error>
+  </testcase>
+  <testcase name="motoConMuchosSiniestros" classname="com.demo.drools.Nivel1BasicoTest" time="0.0">
+    <error message="Cannot invoke &quot;org.kie.api.runtime.KieSession.setGlobal(String, Object)&quot; because &quot;this.session&quot; is null" type="java.lang.NullPointerException"><![CDATA[java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.setGlobal(String, Object)" because "this.session" is null
+	at com.demo.drools.Nivel1BasicoTest.setUp(Nivel1BasicoTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	Suppressed: java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.dispose()" because "this.session" is null
+		at com.demo.drools.Nivel1BasicoTest.tearDown(Nivel1BasicoTest.java:45)
+		... 3 more
+]]></error>
+  </testcase>
+  <testcase name="sesionStateless" classname="com.demo.drools.Nivel1BasicoTest" time="0.001">
+    <error message="Cannot invoke &quot;org.kie.api.runtime.KieSession.setGlobal(String, Object)&quot; because &quot;this.session&quot; is null" type="java.lang.NullPointerException"><![CDATA[java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.setGlobal(String, Object)" because "this.session" is null
+	at com.demo.drools.Nivel1BasicoTest.setUp(Nivel1BasicoTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	Suppressed: java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.dispose()" because "this.session" is null
+		at com.demo.drools.Nivel1BasicoTest.tearDown(Nivel1BasicoTest.java:45)
+		... 3 more
+]]></error>
+  </testcase>
+  <testcase name="menorDeEdadRechazado" classname="com.demo.drools.Nivel1BasicoTest" time="0.0">
+    <error message="Cannot invoke &quot;org.kie.api.runtime.KieSession.setGlobal(String, Object)&quot; because &quot;this.session&quot; is null" type="java.lang.NullPointerException"><![CDATA[java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.setGlobal(String, Object)" because "this.session" is null
+	at com.demo.drools.Nivel1BasicoTest.setUp(Nivel1BasicoTest.java:40)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	Suppressed: java.lang.NullPointerException: Cannot invoke "org.kie.api.runtime.KieSession.dispose()" because "this.session" is null
+		at com.demo.drools.Nivel1BasicoTest.tearDown(Nivel1BasicoTest.java:45)
+		... 3 more
+]]></error>
+  </testcase>
+</testsuite>

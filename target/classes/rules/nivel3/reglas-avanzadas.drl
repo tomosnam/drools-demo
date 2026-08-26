@@ -1,0 +1,77 @@
+// ============================================================
+// NIVEL 3 - AVANZADO
+// accumulate, exists/not, declare (facts derivados) y queries.
+// ============================================================
+package rules.nivel3
+
+import com.demo.drools.model.Cliente
+import com.demo.drools.model.SolicitudPoliza
+import com.demo.drools.model.Cotizacion
+import java.math.BigDecimal
+
+global java.util.List log
+
+// ------------------------------------------------------------
+// declare: tipos definidos DENTRO del DRL (facts derivados).
+// Útiles para conclusiones intermedias sin ensuciar el modelo Java.
+// ------------------------------------------------------------
+declare ResumenLote
+    totalCotizaciones : int
+    primaTotal        : BigDecimal
+end
+
+declare AlertaRiesgo
+    nombreCliente : String
+    detalle       : String
+end
+
+// ------------------------------------------------------------
+// accumulate: agregaciones sobre N facts (count, sum, avg, min, max...)
+// ------------------------------------------------------------
+rule "AV01 - Resumen del lote de cotizaciones"
+    salience -100          // que corra al final, cuando ya todo se calculó
+when
+    accumulate( Cotizacion( !rechazada, $p : primaFinal );
+                $n : count(),
+                $suma : sum($p) )
+    not ResumenLote()
+then
+    insert(new ResumenLote($n.intValue(), new BigDecimal($suma.toString())));
+    log.add("AV01: " + $n + " cotizaciones, prima total " + $suma);
+end
+
+// ------------------------------------------------------------
+// Inferencia encadenada: una regla produce un fact (AlertaRiesgo)
+// que otras reglas (u otro sistema) pueden consumir.
+// ------------------------------------------------------------
+rule "AV02 - Generar alerta de riesgo"
+when
+    $c : Cliente( siniestrosUltimos3Anios >= 2 )
+    exists SolicitudPoliza( tipoVehiculo == "MOTO" || valorVehiculo > 800000B )
+    not AlertaRiesgo( nombreCliente == $c.nombre )
+then
+    insert(new AlertaRiesgo($c.getNombre(),
+           "Siniestralidad alta + solicitud de riesgo elevado"));
+    log.add("AV02: alerta para " + $c.getNombre());
+end
+
+rule "AV03 - Recargo automatico si existe alerta"
+    no-loop true
+when
+    $a   : AlertaRiesgo( $nombre : nombreCliente )
+    $cot : Cotizacion( nombreCliente == $nombre, !rechazada )
+then
+    modify($cot) { agregarRecargo(3000.0, "Alerta de riesgo activa") }
+    log.add("AV03: recargo por alerta a " + $nombre);
+end
+
+// ------------------------------------------------------------
+// query: consultar la Working Memory desde Java sin disparar reglas.
+// ------------------------------------------------------------
+query "cotizacionesRechazadas"
+    $cot : Cotizacion( rechazada == true )
+end
+
+query "cotizacionesMayoresA" (BigDecimal umbral)
+    $cot : Cotizacion( !rechazada, primaFinal > umbral )
+end
