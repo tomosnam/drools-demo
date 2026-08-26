@@ -60,6 +60,7 @@ end
 // Regla 4: operadores útiles del LHS (&&, in, rangos).
 // ------------------------------------------------------------
 rule "R04 - Recargo por conductor joven en vehiculo de alto valor"
+    no-loop true                       // el modify no vuelve a disparar ESTA regla
 when
     $c   : Cliente( edad >= 18 && edad <= 25 )
     $s   : SolicitudPoliza( tipoVehiculo in ("AUTO", "PICKUP"),

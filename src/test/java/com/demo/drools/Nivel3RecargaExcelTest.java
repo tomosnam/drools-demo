@@ -28,20 +28,20 @@ import static org.junit.jupiter.api.Assertions.*;
  * EN CALIENTE, sin recompilar ni redesplegar la aplicación.
  */
 class Nivel3RecargaExcelTest {
-
     @Test
     @DisplayName("Editar el Excel en runtime cambia la tarifa sin redeploy")
     void recargaEnCaliente() throws Exception {
         byte[] excelOriginal = getClass()
-                .getResourceAsStream("/dtables/tarifas-polizas.xlsx")
+                .getResourceAsStream("/dtables/tarifas-polizas.drl.xlsx")
                 .readAllBytes();
 
         // 1) Con el Excel original: T01 (auto joven basica) => 9500
         assertEquals(0, new BigDecimal("9500")
                 .compareTo(cotizarConExcel(excelOriginal)));
 
-        // 2) "Negocio" cambia la tarifa T01 a 9999 (celda H11)
-        byte[] excelEditado = editarCelda(excelOriginal, 10, 7, 9999);
+        // 2) "Negocio" cambia la tarifa T01 a 9999 (celda I11: la prima base quedo en la columna I
+        // tras insertar la columna de seguridad de edad junto a la columna original de edad)
+        byte[] excelEditado = editarCelda(excelOriginal, 10, 8, 9999);
 
         // 3) Reconstruimos el KieBase con los nuevos bytes: nueva tarifa
         assertEquals(0, new BigDecimal("9999")
@@ -52,7 +52,7 @@ class Nivel3RecargaExcelTest {
     private BigDecimal cotizarConExcel(byte[] excel) {
         KieServices ks = KieServices.Factory.get();
         KieFileSystem kfs = ks.newKieFileSystem();
-        kfs.write("src/main/resources/dtables/tarifas.xlsx",
+        kfs.write("src/main/resources/dtables/tarifas.drl.xlsx",
                 ks.getResources()
                         .newByteArrayResource(excel)
                         .setResourceType(ResourceType.DTABLE));

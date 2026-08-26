@@ -54,6 +54,7 @@ end
 rule "A01 - Recargo por siniestralidad"
     agenda-group "ajustes"
     no-loop true                       // el modify no vuelve a disparar ESTA regla
+    lock-on-active true                // evita ping-pong con otras reglas de "ajustes" que hacen modify($cot)
 when
     $c   : Cliente( siniestrosUltimos3Anios >= 1 && < 4 )
     $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada, primaBase > 0B )
@@ -66,6 +67,7 @@ end
 rule "A02 - Descuento cliente frecuente"
     agenda-group "ajustes"
     no-loop true
+    lock-on-active true
 when
     $c   : Cliente( clienteFrecuente == true )
     $cot : Cotizacion( nombreCliente == $c.nombre, !rechazada, primaBase > 0B )
@@ -77,6 +79,7 @@ end
 rule "A03 - Descuento cobertura amplia pagada de contado"
     agenda-group "ajustes"
     no-loop true
+    lock-on-active true
 when
     $s   : SolicitudPoliza( cobertura == "AMPLIA" )
     $cot : Cotizacion( !rechazada, primaBase > 8000B )

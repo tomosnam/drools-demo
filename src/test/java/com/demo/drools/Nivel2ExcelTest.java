@@ -116,7 +116,7 @@ class Nivel2ExcelTest {
     @DisplayName("Debug: ver el DRL que Drools genera a partir del Excel")
     void verDrlGeneradoDelExcel() {
         InputStream xls = getClass()
-                .getResourceAsStream("/dtables/tarifas-polizas.xlsx");
+                .getResourceAsStream("/dtables/tarifas-polizas.drl.xlsx");
         String drl = new SpreadsheetCompiler().compile(xls, "Tarifas");
 
         System.out.println("===== DRL GENERADO DESDE EXCEL =====");

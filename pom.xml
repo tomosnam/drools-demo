@@ -46,6 +46,13 @@
             <version>${drools.version}</version>
         </dependency>
 
+        <!-- Requerido por ClasspathKieProject para parsear kmodule.xml (XStream) -->
+        <dependency>
+            <groupId>org.drools</groupId>
+            <artifactId>drools-xml-support</artifactId>
+            <version>${drools.version}</version>
+        </dependency>
+
         <!-- API de KIE (KieServices, KieContainer, KieSession) -->
         <dependency>
             <groupId>org.kie</groupId>
@@ -54,6 +61,11 @@
         </dependency>
 
         <!-- Logging -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>2.0.13</version>
+        </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
@@ -75,6 +87,13 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+                <configuration>
+                    <!-- Drools compila las reglas con ECJ en tiempo de test; el heap por defecto no alcanza -->
+                    <argLine>-Xmx1g</argLine>
+                    <!-- Cada clase de test compila su propia KieBase completa; sin esto, las 3 kbases
+                         (nivel1+nivel2+nivel3) se acumulan en una sola JVM compartida entre clases -->
+                    <reuseForks>false</reuseForks>
+                </configuration>
             </plugin>
         </plugins>
     </build>

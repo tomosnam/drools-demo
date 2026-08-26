@@ -27,7 +27,7 @@ src/main/resources/META-INF/kmodule.xml  -> Definición de KieBases y KieSession
 src/main/resources/rules/nivel1/         -> DRL básico (rule/when/then)
 src/main/resources/rules/nivel2/         -> agenda-groups, salience, no-loop
 src/main/resources/rules/nivel3/         -> accumulate, declare, queries
-src/main/resources/dtables/              -> ⭐ tarifas-polizas.xlsx (tabla de decisión)
+src/main/resources/dtables/              -> ⭐ tarifas-polizas.drl.xlsx (tabla de decisión)
 src/test/java/com/demo/drools/           -> Un test por nivel (guion de las demos)
 ```
 
@@ -38,12 +38,12 @@ src/test/java/com/demo/drools/           -> Un test por nivel (guion de las demo
 | Nivel 1: anatomía de una regla | `rules/nivel1/reglas-basicas.drl` |
 | Nivel 1: primera sesión en Java | `Nivel1BasicoTest` |
 | Nivel 2: fases con agenda-groups | `rules/nivel2/reglas-intermedias.drl` |
-| Nivel 2: tabla de decisión Excel | `dtables/tarifas-polizas.xlsx` + `Nivel2ExcelTest` |
+| Nivel 2: tabla de decisión Excel | `dtables/tarifas-polizas.drl.xlsx` + `Nivel2ExcelTest` |
 | Nivel 2: DRL generado del Excel | `Nivel2ExcelTest#verDrlGeneradoDelExcel` |
 | Nivel 3: accumulate / declare / query | `rules/nivel3/reglas-avanzadas.drl` + `Nivel3AvanzadoTest` |
 | Nivel 3: recarga del Excel en caliente | `Nivel3RecargaExcelTest` |
 
-## Notas sobre la tabla Excel (`dtables/tarifas-polizas.xlsx`)
+## Notas sobre la tabla Excel (`dtables/tarifas-polizas.drl.xlsx`)
 
 - Bloque `RuleSet` (paquete, imports, notas) + bloque `RuleTable`.
 - Fila de tipos (`NAME`, `AGENDA-GROUP`, `CONDITION`, `ACTION`), fila de patrones
