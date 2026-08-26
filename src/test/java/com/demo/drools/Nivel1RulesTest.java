@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * NIVEL 1 - BÁSICO
  * Demo en vivo: ciclo completo insert -> fireAllRules -> leer resultados.
  */
-class Nivel1BasicoTest {
+class Nivel1RulesTest {
 
     private KieContainer kieContainer;
     private KieSession session;

@@ -13,7 +13,7 @@ tres niveles de la charla. El foco del nivel intermedio/avanzado es el uso de
 
 ```bash
 mvn clean test                       # todos los niveles
-mvn test -Dtest=Nivel1BasicoTest     # solo nivel 1
+mvn test -Dtest=Nivel1RulesTest     # solo nivel 1
 mvn test -Dtest=Nivel2ExcelTest      # solo nivel 2 (Excel)
 mvn test -Dtest=Nivel3AvanzadoTest   # solo nivel 3
 mvn test -Dtest=Nivel3RecargaExcelTest  # demo de recarga en caliente
@@ -36,7 +36,7 @@ src/test/java/com/demo/drools/           -> Un test por nivel (guion de las demo
 | Momento de la charla | Archivo a mostrar |
 |---|---|
 | Nivel 1: anatomía de una regla | `rules/nivel1/reglas-basicas.drl` |
-| Nivel 1: primera sesión en Java | `Nivel1BasicoTest` |
+| Nivel 1: primera sesión en Java | `Nivel1RulesTest` |
 | Nivel 2: fases con agenda-groups | `rules/nivel2/reglas-intermedias.drl` |
 | Nivel 2: tabla de decisión Excel | `dtables/tarifas-polizas.drl.xlsx` + `Nivel2ExcelTest` |
 | Nivel 2: DRL generado del Excel | `Nivel2ExcelTest#verDrlGeneradoDelExcel` |

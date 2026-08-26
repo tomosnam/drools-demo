@@ -3,6 +3,7 @@ package com.demo.drools;
 import com.demo.drools.model.Cliente;
 import com.demo.drools.model.Cotizacion;
 import com.demo.drools.model.SolicitudPoliza;
+import com.demo.drools.support.CotizacionTraceListener;
 import org.drools.decisiontable.SpreadsheetCompiler;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,8 +20,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * NIVEL 2 - INTERMEDIO
- * La prima base viene de la TABLA DE DECISIÓN EXCEL
+ *  * La prima base viene de la TABLA DE DECISIÓN EXCEL
  * (dtables/tarifas-polizas.xlsx). Las fases se orquestan con agenda-groups:
  * validacion -> tarificacion (Excel) -> ajustes.
  */
@@ -95,6 +95,27 @@ class Nivel2ExcelTest {
         // A02 (-1000) + A03 (-500 por prima > 8000 en amplia)
         assertEquals(0, new BigDecimal("1500.0").compareTo(cot.getDescuentos()));
         assertEquals(0, new BigDecimal("14000.0").compareTo(cot.getPrimaFinal()));
+    }
+
+    @Test
+    @DisplayName("Debug: trazar que regla modifico que campo de la Cotizacion")
+    void verTrazaDeCambios() {
+        CotizacionTraceListener trace = new CotizacionTraceListener();
+        session.addEventListener(trace);
+
+        session.insert(new Cliente("Diego", 24, 2, true));
+        session.insert(new SolicitudPoliza(SolicitudPoliza.AUTO,
+                new BigDecimal("400000"), "AMPLIA"));
+
+        ejecutarFases();
+
+        System.out.println("===== TRAZA DE CAMBIOS SOBRE LA COTIZACION =====");
+        trace.getCambios().forEach(System.out::println);
+
+        assertTrue(trace.getCambios().stream().anyMatch(c -> c.startsWith("T02 Auto joven amplia")));
+        assertTrue(trace.getCambios().stream().anyMatch(c -> c.startsWith("A01 - Recargo por siniestralidad")));
+        assertTrue(trace.getCambios().stream().anyMatch(c -> c.startsWith("A02 - Descuento cliente frecuente")));
+        assertTrue(trace.getCambios().stream().anyMatch(c -> c.startsWith("A03 - Descuento cobertura amplia pagada de contado")));
     }
 
     @Test
